@@ -1,0 +1,45 @@
+[
+  {
+    "id": "kreiburg_sonata",
+    "title": "The Kreiburg Sonata (บทเพลงขังวิญญาณ)",
+    "author": "Passachon Krongyuti",
+    "cover": "Images/01.jpg",
+    "description": "เรื่องราวของเฟรเดอริก เครเบิร์ก บุตรชายคนที่สามของตระกูลเครเบิร์ก ผู้รักความเป็นอิสระและอยากหนีพ้นจากกรงทองของบิดา ท่ามกลางเสียงแกรนด์เปียโนและคำพยากรณ์ลึกลับที่ลอยมาตามสายลมยามค่ำคืน...",
+    "chapters": [
+      { "id": "chapter_1", "title": "บทที่ 1: Qui es-tu?", "file": "Content/novels/kreiburg_sonata/chapter_1.txt" },
+      { "id": "chapter_2", "title": "บทที่ 2: The Sterling Deal", "file": "Content/novels/kreiburg_sonata/chapter_2.txt" },
+      { "id": "chapter_3", "title": "บทที่ 3: Whispers in the Wind", "file": "Content/novels/kreiburg_sonata/chapter_3.txt" }
+    ]
+  },
+  {
+    "id": "nocturnal_nocturne",
+    "title": "Nocturnal Nocturne (ราตรีคีตาศาสตร์)",
+    "author": "Passachon Krongyuti",
+    "cover": "Images/02.jpg",
+    "description": "ท่ามกลางค่ำคืนอันเงียบสงัด เสียงดนตรีแว่วหวานทว่าลึกลับดังขึ้นจากคฤหาสน์เก่าแก่ที่ถูกทิ้งร้าง มันคือเพลงบรรเลงที่จะพรากวิญญาณของผู้ที่ได้ยินให้จมดิ่งสู่ความมืดมิดชั่วนิรันดร์...",
+    "chapters": [
+      { "id": "chapter_1", "title": "บทที่ 1: Whispering Shadows", "file": "Content/novels/nocturnal_nocturne/chapter_1.txt" },
+      { "id": "chapter_2", "title": "บทที่ 2: The Silent Chords", "file": "Content/novels/nocturnal_nocturne/chapter_2.txt" }
+    ]
+  },
+  {
+    "id": "echoes_abyss",
+    "title": "Echoes of the Abyss (เสียงสะท้อนจากหุบเหว)",
+    "author": "Passachon Krongyuti",
+    "cover": "Images/03.jpg",
+    "description": "ตำนานเล่าขานถึงหุบเหวไร้ก้นบึ้งที่ดังก้องด้วยเสียงร้องของสิ่งมีชีวิตโบราณ ผู้ใดที่ก้าวล่วงลึกลงไปจะพบกับความร่ำรวยที่แลกมาด้วยการกัดกินจิตวิญญาณของสมาชิกตระกูลสเตอลิ่ง...",
+    "chapters": [
+      { "id": "chapter_1", "title": "บทที่ 1: The Binding Seal", "file": "Content/novels/echoes_abyss/chapter_1.txt" }
+    ]
+  },
+  {
+    "id": "crimson_symphony",
+    "title": "The Crimson Symphony (สังคีตสีชาด)",
+    "author": "Passachon Krongyuti",
+    "cover": "Images/04.jpg",
+    "description": "ทุกครั้งที่ตัวโน๊ตสีแดงสดถูกบรรเลงบนแป้นออร์แกน โลกทั้งใบจะหลกลายเป็นสีเลือด บทเพลงของพี่ชายผู้สูญเสียที่จะแผดเผาความอยุติธรรมทั้งหมดในคฤหาสน์หลังโตนี้ให้มอดไหม้เป็นจุล...",
+    "chapters": [
+      { "id": "chapter_1", "title": "บทที่ 1: Overture in Blood", "file": "Content/novels/crimson_symphony/chapter_1.txt" }
+    ]
+  }
+]

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novel Project - สังคีตนิยายแห่งเงา</title>
+    <meta name="description" content="แพลตฟอร์มอ่านนิยายออนไลน์แนวแฟนตาซีดาร์กและกอทิก ค้นพบบทเพลงและเรื่องราวลึกลับที่ซ่อนเร้นในความมืด">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="theme-dark-fantasy">
+
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+        <div class="header-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-book-skull"></i></span>
+                <span class="logo-text">NOVEL <span class="accent-text">PROJECT</span></span>
+            </a>
+            <nav class="main-nav">
+                <a href="#home" class="nav-link active" id="nav-home"><i class="fa-solid fa-house"></i> หน้าแรก</a>
+                <a href="#library" class="nav-link" id="nav-library"><i class="fa-solid fa-bookmark"></i> ชั้นหนังสือ</a>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-shortcut-toggle" class="header-btn" title="เปลี่ยนธีมด่วน">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- App Main Container -->
+    <main id="app-container">
+        
+        <!-- 1. HOME/LIBRARY VIEW -->
+        <section id="library-view" class="app-view active-view">
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <span class="hero-subtitle">ยินดีต้อนรับสู่โลกสังคีตสีชาด</span>
+                    <h1 class="hero-title">ไขปริศนาเรื่องเล่าจากเงามืด</h1>
+                    <p class="hero-description">ก้าวเข้าสู่แพลตฟอร์มอ่านนิยายแฟนตาซีกอทิกที่หลอมรวมเรื่องราวดราม่า ความลับของตระกูลขุนนาง และเมโลดี้แห่งโชคชะตาเอาไว้ด้วยกัน</p>
+                    <a href="#novel/kreiburg_sonata" class="btn-primary"><i class="fa-solid fa-play"></i> เริ่มอ่านนิยายเด่น</a>
+                </div>
+                <div class="hero-glow"></div>
+            </div>
+
+            <div class="view-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fa-solid fa-feather-pointed"></i> ผลงานทั้งหมดในคลัง</h2>
+                    <p class="section-subtitle">เลือกนิยายเพื่อเริ่มต้นการเดินทางของคุณ</p>
+                </div>
+                <div class="novels-grid" id="novels-list">
+                    <!-- Dynamic Novel Cards go here -->
+                    <div class="loading-spinner">
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> กำลังโหลดชั้นหนังสือ...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. NOVEL DETAIL VIEW -->
+        <section id="detail-view" class="app-view">
+            <!-- Back to Home Button -->
+            <div class="back-nav">
+                <a href="#home" class="btn-back"><i class="fa-solid fa-arrow-left"></i> กลับสู่หน้าแรก</a>
+            </div>
+
+            <div class="novel-detail-container" id="novel-details">
+                <!-- Dynamic Detail Layout goes here -->
+                <div class="loading-spinner">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i> กำลังโหลดรายละเอียด...
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. READER VIEW -->
+        <section id="reader-view" class="app-view">
+            <!-- Reader Progress Bar -->
+            <div class="reader-progress-wrapper">
+                <div class="reader-progress-bar" id="reading-progress" style="width: 0%;"></div>
+            </div>
+
+            <!-- Top Reader Actions -->
+            <div class="reader-top-bar">
+                <a href="#novel/" id="reader-back-to-novel" class="btn-reader-back"><i class="fa-solid fa-chevron-left"></i> ย้อนกลับ</a>
+                <div class="reader-chapter-title-display" id="reader-chapter-header-title">บทที่ 1: ...</div>
+                <button id="reader-settings-toggle" class="btn-reader-action" title="การตั้งค่าการอ่าน">
+                    <i class="fa-solid fa-sliders"></i>
+                </button>
+            </div>
+
+            <!-- Reader Settings Floating Panel -->
+            <div class="reader-settings-panel" id="settings-panel">
+                <div class="panel-header">
+                    <h3>การตั้งค่าการอ่าน</h3>
+                    <button id="close-settings" class="btn-close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <!-- Font Size Settings -->
+                <div class="setting-group">
+                    <label class="setting-label"><i class="fa-solid fa-font"></i> ขนาดตัวอักษร</label>
+                    <div class="font-size-controls">
+                        <button id="font-decrease" class="btn-size"><i class="fa-solid fa-minus"></i></button>
+                        <span id="font-size-display" class="size-val">18px</span>
+                        <button id="font-increase" class="btn-size"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+
+                <!-- Theme Settings -->
+                <div class="setting-group">
+                    <label class="setting-label"><i class="fa-solid fa-palette"></i> โทนสีพื้นหลัง</label>
+                    <div class="theme-selectors">
+                        <button class="theme-opt opt-dark active" data-theme="theme-dark-fantasy" title="Dark Fantasy">
+                            <span class="color-dot" style="background-color: #0f0d11; border: 1px solid #7d1c1c;"></span>
+                            ดาร์กแฟนตาซี
+                        </button>
+                        <button class="theme-opt opt-sepia" data-theme="theme-sepia" title="Gothic Sepia">
+                            <span class="color-dot" style="background-color: #f4edd8; border: 1px solid #4a3319;"></span>
+                            เซเปียกอทิก
+                        </button>
+                        <button class="theme-opt opt-light" data-theme="theme-light" title="Royal Parchment">
+                            <span class="color-dot" style="background-color: #ffffff; border: 1px solid #ccc;"></span>
+                            กระดาษขาว
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Layout Mode Settings -->
+                <div class="setting-group">
+                    <label class="setting-label"><i class="fa-solid fa-book-open"></i> รูปแบบการอ่าน</label>
+                    <div class="layout-selectors">
+                        <button class="layout-opt active" data-mode="mode-scroll" id="btn-mode-scroll">
+                            <i class="fa-solid fa-arrows-up-down"></i> เลื่อนแนวตั้ง
+                        </button>
+                        <button class="layout-opt" data-mode="mode-page" id="btn-mode-page">
+                            <i class="fa-solid fa-arrows-left-right"></i> เปิดทีละหน้า
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading Content Wrapper -->
+            <div class="reader-main-container">
+                <!-- Outer reader content box -->
+                <div class="reader-content-box mode-scroll" id="reader-content-box">
+                    
+                    <!-- Page Layout Wrapper (Used only in Page Mode) -->
+                    <div class="reader-pages-slider" id="reader-pages-slider">
+                        <!-- Content text goes here -->
+                        <div class="chapter-content-text" id="chapter-text-container">
+                            <!-- Dynamic novel text lines -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Horizontal Page Navigation (Used in Page Mode only) -->
+                <div class="page-nav-overlay" id="page-nav-overlay">
+                    <button class="page-arrow prev-page-btn" id="page-prev-btn" title="หน้าก่อนหน้า">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="page-counter-badge" id="page-counter-badge">หน้า 1 / 1</div>
+                    <button class="page-arrow next-page-btn" id="page-next-btn" title="หน้าถัดไป">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Chapter Navigation -->
+            <div class="reader-bottom-nav">
+                <button class="btn-nav-chap" id="prev-chapter-btn"><i class="fa-solid fa-circle-arrow-left"></i> บทก่อนหน้า</button>
+                <div class="chapter-progress-pct" id="reading-pct-text">ความคืบหน้า 0%</div>
+                <button class="btn-nav-chap" id="next-chapter-btn">บทถัดไป <i class="fa-solid fa-circle-arrow-right"></i></button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- App Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="logo-text">NOVEL <span class="accent-text">PROJECT</span></span>
+                <p>แพลตฟอร์มสังคีตนิยายสำหรับผู้ที่รักดนตรีคลาสสิก ดาร์กแฟนตาซี และกอทิก</p>
+            </div>
+            <div class="footer-links">
+                <h4>เมนู</h4>
+                <a href="#home">หน้าแรก</a>
+                <a href="#library">คลังนิยาย</a>
+            </div>
+            <div class="footer-info">
+                <h4>เกี่ยวกับระบบ</h4>
+                <p>ออกแบบมาเพื่อสร้างประสบการณ์อ่านที่สบายตาและสมจริงดั่งหนังสือสิ่งพิมพ์ชั้นเลิศ</p>
+                <p class="copyright">&copy; 2026 Novel Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App Database -->
+    <script src="data.js"></script>
+    <!-- App Core Script -->
+    <script src="script.js"></script>
+</body>
+</html>
